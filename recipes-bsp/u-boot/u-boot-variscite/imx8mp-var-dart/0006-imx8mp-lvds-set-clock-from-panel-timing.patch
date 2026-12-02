@@ -1,0 +1,106 @@
+From 8fb61c7f484d4a03881bb8d7719961fba03fe710 Mon Sep 17 00:00:00 2001
+From: Alifer Moraes <alifer.m@variscite.com>
+Date: Wed, 1 Dec 2026 10:43:37 -0300
+Subject: [PATCH] video: imx8mp-lvds: set clock from panel timing
+
+The new VSS0076 panel timing lowers the pixel clock from 74.25 MHz
+to 24.75 MHz. LCDIF follows the panel timing, but SPL leaves the LVDS
+Display Bridge (LDB) configured for the old pixel clock.
+
+The single-link LDB divides its input clock by seven, so its input
+must run at seven times the panel pixel clock for its output to match
+the LCDIF clock. Derive the LDB input rate from the panel timing and
+set it before enabling the PHY, as Wrynose U-Boot does in
+imx_ldb_attach() [1].
+
+For the 24.75 MHz panel timing, divide the existing 1039.5 MHz Video
+PLL by six to get the required 173.25 MHz LDB input clock.
+
+[1] https://github.com/varigit/uboot-imx/blob/502910ba8dd668736aa204a07d28d257e4e95ec3/drivers/video/nxp/imx/ldb.c#L196-L202
+
+Upstream-Status: Inappropriate [Optional LVDS support for i.MX8MP - Variscite Only]
+
+Signed-off-by: Alifer Moraes <alifer.m@variscite.com>
+---
+ arch/arm/include/asm/arch-imx8m/clock.h |  1 +
+ arch/arm/mach-imx/imx8m/clock_imx8mm.c  | 18 ++++++++++++++++++
+ drivers/video/nxp/imx/imx8mp_lvds.c     | 15 ++++++++++++++-
+ 3 files changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/include/asm/arch-imx8m/clock.h b/arch/arm/include/asm/arch-imx8m/clock.h
+index 041b989..47b9860 100644
+--- a/arch/arm/include/asm/arch-imx8m/clock.h
++++ b/arch/arm/include/asm/arch-imx8m/clock.h
+@@ -275,6 +275,7 @@ int clock_get_postdiv(enum clk_root_index clock_id,
+ 		      enum root_post_div *post_div);
+ int clock_get_src(enum clk_root_index clock_id, enum clk_root_src *p_clock_src);
+ void mxs_set_lcdclk(u32 base_addr, u32 freq);
++int imx8mp_set_lvds_clk(u32 pixelclock);
+ int set_clk_qspi(void);
+ void init_clk_fspi(int index);
+ void enable_ocotp_clk(unsigned char enable);
+diff --git a/arch/arm/mach-imx/imx8m/clock_imx8mm.c b/arch/arm/mach-imx/imx8m/clock_imx8mm.c
+index 0346b35..27ae339 100644
+--- a/arch/arm/mach-imx/imx8m/clock_imx8mm.c
++++ b/arch/arm/mach-imx/imx8m/clock_imx8mm.c
+@@ -347,6 +347,24 @@ find:
+ }
+ 
+ #ifdef CONFIG_IMX8MP
++int imx8mp_set_lvds_clk(u32 pixelclock)
++{
++	u32 serial_clk, div;
++
++	/* The single-link LVDS serializer runs at seven times the pixel clock. */
++	if (!pixelclock || pixelclock > VIDEO_PLL_RATE / 7)
++		return -EINVAL;
++
++	serial_clk = pixelclock * 7;
++	div = VIDEO_PLL_RATE / serial_clk;
++	if (VIDEO_PLL_RATE % serial_clk || div > CLK_ROOT_POST_DIV64 + 1)
++		return -EINVAL;
++
++	return clock_set_target_val(MEDIA_LDB_CLK_ROOT, CLK_ROOT_ON |
++				    CLK_ROOT_SOURCE_SEL(7) |
++				    CLK_ROOT_POST_DIV(div - 1));
++}
++
+ void enable_display_clk(unsigned char enable)
+ {
+ 	if (enable) {
+diff --git a/drivers/video/nxp/imx/imx8mp_lvds.c b/drivers/video/nxp/imx/imx8mp_lvds.c
+index a821894..c554ac0 100644
+--- a/drivers/video/nxp/imx/imx8mp_lvds.c
++++ b/drivers/video/nxp/imx/imx8mp_lvds.c
+@@ -10,6 +10,7 @@
+ #include <video.h>
+ #include <video_bridge.h>
+ #include <video_link.h>
++#include <asm/arch/clock.h>
+ #include <asm/io.h>
+ #include <dm/device-internal.h>
+ #include <linux/iopoll.h>
+@@ -237,7 +238,19 @@ int imx8mp_ldb_enable(struct udevice *dev, int panel_bpp,
+ 
+ 		imx8mp_lvds_phy_power_on(dev);
+ 	} else {
+-		display_enable(dev->parent, panel_bpp, &priv->timings);
++		if (priv->conn_dev &&
++		    device_get_uclass_id(priv->conn_dev) == UCLASS_PANEL) {
++			ret = imx8mp_set_lvds_clk(priv->timings.pixelclock.typ);
++			if (ret) {
++				dev_err(dev, "cannot set LVDS clock for %u Hz pixel clock\n",
++					priv->timings.pixelclock.typ);
++				return ret;
++			}
++		}
++
++		ret = display_enable(dev->parent, panel_bpp, &priv->timings);
++		if (ret)
++			return ret;
+ 
+ 		if (IS_ENABLED(CONFIG_VIDEO_BRIDGE)) {
+ 			if (priv->conn_dev &&
+-- 
+2.56.0
+
