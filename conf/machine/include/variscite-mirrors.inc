@@ -13,4 +13,6 @@ MIRRORS += "\
     https://source.codeaurora.org/external/imx/ https://github.com/nxp-imx/ \n \
     http://source.codeaurora.org/external/imx/ http://github.com/nxp-imx/ \n \
     gitsm://source.codeaurora.org/external/imx/ gitsm://github.com/nxp-imx/ \n \
+    git://source.denx.de/denx/mxsldr.git git://github.com/Freescale/mxsldr.git;protocol=https \n \
+    git://git.denx.de/mxsldr.git git://github.com/Freescale/mxsldr.git;protocol=https \n \
 "
