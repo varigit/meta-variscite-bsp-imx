@@ -13,10 +13,10 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 
 require recipes-kernel/linux/linux-variscite.inc
 
-SRCBRANCH = "lf-6.18.y_6.18.20-2.0.0_var01"
-SRCREV = "c3bc7a5fc4d8368d08fe8ad923abebfa85d40e9d"
+SRCBRANCH = "6.18-2.2.x-imx_var01"
+SRCREV = "240b8d9c22d1f5dde691e72befc3f59ec94600e9"
 
-LINUX_VERSION = "6.18.20"
+LINUX_VERSION = "6.18.54"
 LINUX_VERSION_EXTENSION = "-var-lts-next"
 
 COMPATIBLE_MACHINE = "(mx6-nxp-bsp|mx7-nxp-bsp|mx8-nxp-bsp|mx9-nxp-bsp)"
