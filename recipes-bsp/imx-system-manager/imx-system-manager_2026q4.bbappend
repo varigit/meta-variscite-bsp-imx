@@ -1,5 +1,5 @@
 SRC_URI:var-som = "git://github.com/varigit/imx-sm;protocol=https;branch=${SRCBRANCH}"
-SRCBRANCH:var-som = "lf-6.18.20-2.0.0_var01"
-SRCREV:var-som = "d64248f0d565f313551f35f6cfafbc051eefa72c"
+SRCBRANCH:var-som = "lf-6.18.y_2.2.x_var01"
+SRCREV:var-som = "b5af7b9654b68831dc1b2e2733b44aba17177e36"
 
 COMPATIBLE_MACHINE = "(mx95-generic-bsp)"
