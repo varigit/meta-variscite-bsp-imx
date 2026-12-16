@@ -4,8 +4,8 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 SRC_URI = "git://github.com/varigit/imx-mkimage;protocol=https;branch=${SRCBRANCH}"
-SRCBRANCH = "lf-6.18.20_2.0.0_var01"
-SRCREV = "e877d8119d4599fb068f4599e6f22e2f4fcb593b"
+SRCBRANCH = "lf-6.18.y_2.2.x_var01"
+SRCREV = "669235e56d1f973ef6bdc6932e5bfddf198b4f3e"
 
 MKIMAGE_EXTRA_ARGS:append = " MKIMAGE=mkimage"
 
