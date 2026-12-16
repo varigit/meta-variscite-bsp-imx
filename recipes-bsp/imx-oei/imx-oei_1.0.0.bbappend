@@ -9,6 +9,7 @@ EXTRA_OEMAKE:var-som = "\
     board=${OEI_BOARD} \
     DDR_CONFIG=${OEI_DDR_CONFIG_FILE} \
     DEBUG=1 \
-    OEI_CROSS_COMPILE=arm-none-eabi-"
+    OEI_CROSS_COMPILE=arm-none-eabi- \
+    r=${IMX_SOC_REV}"
 
 COMPATIBLE_MACHINE = "(mx95-generic-bsp)"
