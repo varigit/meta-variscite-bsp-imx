@@ -14,7 +14,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 require recipes-kernel/linux/linux-variscite.inc
 
 SRCBRANCH = "6.18-2.2.x-imx_var01"
-SRCREV = "240b8d9c22d1f5dde691e72befc3f59ec94600e9"
+SRCREV = "08724bbcc5c5e496ddd2a0b0c7f26da7913f675f"
 
 LINUX_VERSION = "6.18.54"
 LINUX_VERSION_EXTENSION = "-var-lts-next"
