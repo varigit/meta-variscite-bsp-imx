@@ -1,16 +1,12 @@
-#@TYPE: Machine
-#@NAME: Variscite DART-MX95
-#@SOC: i.MX95
-#@DESCRIPTION: Machine configuration for Variscite DART-MX95
-#@MAINTAINER: Francesco FErraro <francesco.f@variscite.com>
+# Common configuration for the Variscite DART-MX95 machines.
 
 MACHINEOVERRIDES =. "mx95:"
 
 require conf/machine/include/imx-base.inc
 require conf/machine/include/arm/armv8-2a/tune-cortexa55.inc
 
-require include/variscite.inc
-require include/variscite-tpm.inc
+require conf/machine/include/variscite.inc
+require conf/machine/include/variscite-tpm.inc
 
 MACHINE_FEATURES += "nxpiw612-sdio"
 
@@ -28,6 +24,7 @@ KERNEL_DEVICETREE = " \
     freescale/imx95-var-dart-v2-tpm-sonata-m7.dtb \
     freescale/imx95-var-dart-v2-tpm-sonata-neutron.dtb \
 "
+
 UBOOT_DTB_NAME ?= "imx95-var-dart-dt8mcustomboard.dtb"
 
 LOADADDR = ""
@@ -43,11 +40,6 @@ UBOOT_CONFIG_IMAGE_FSTYPES[sd] = "sdcard"
 # Set ATF platform name
 ATF_PLATFORM = "imx95"
 
-# OEI DDR Configuration
-#  - DART-MX95 4GB:  lpddr5_4gb_6400mbps_train_timing
-#  - DART-MX95 8GB:  lpddr5_8gb_6400mbps_train_timing
-#  - DART-MX95 16GB: lpddr5_16gb_6400mbps_train_timing
-OEI_DDR_CONFIG ?= "lpddr5_8gb_6400mbps_train_timing"
 OEI_CORE   = "m33"
 OEI_SOC    = "mx95"
 OEI_BOARD  = "mx95-var-dart"
@@ -76,7 +68,7 @@ MACHINE_EXTRA_RRECOMMENDS:remove = " imx-m7-demos"
 BBMASK += "meta-imx/meta-imx-bsp/recipes-bsp/imx-mkimage/imx-boot_1.0.bbappend"
 
 # Mender Configuration
-require include/variscite-mender.inc
+require conf/machine/include/variscite-mender.inc
 MENDER_UBOOT_CONFIG_SYS_MMC_ENV_PART ?= "0"
 MENDER_STORAGE_DEVICE_BASE ?= "/dev/mmcblk0p"
 MENDER_STORAGE_DEVICE ?= "/dev/mmcblk0"
