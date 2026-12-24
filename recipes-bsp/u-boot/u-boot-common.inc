@@ -11,7 +11,7 @@ SRCBRANCH = "lf_v2026.04_6.18.20-2.0.0_var01"
 CVE_PRODUCT = "nxp:uboot_secondary_program_loader u-boot:u-boot denx:u-boot"
 CVE_VERSION = "2026.04"
 
-SRCREV = "d692420bab41b154298414c4a87372be2238dcbe"
+SRCREV = "2e85f7986e3c51a4b3bbf0afa5ad63a9c5a30eaf"
 UBOOT_INITIAL_ENV_DEVICE = "sd"
 
 UBOOT_INITIAL_ENV_DEVICE:var-som-mx6 = "nand"
