@@ -37,7 +37,7 @@ CM_BOARD = "INVALID"
 CM_BOARD:mx8mn-nxp-bsp = "som_mx8mn"
 CM_BOARD:mx8mq-nxp-bsp = "dart_mx8mq"
 CM_BOARD:mx8mm-nxp-bsp = "dart_mx8mm"
-CM_BOARD:mx8mp-nxp-bsp = "dart_mx8mp som_mx8mp"
+CM_BOARD:mx8mp-nxp-bsp = "dart_mx8mp som_mx8mp smarc_mx8mp"
 CM_BOARD:mx8qm-nxp-bsp = "som_mx8qm"
 CM_BOARD:mx8qxp-nxp-bsp = "som_mx8qx"
 CM_BOARD:mx93-nxp-bsp = "som_mx93"
@@ -312,6 +312,9 @@ do_install:imx8mp-var-dart() {
         ;;
         som_mx8mp) :
             CM_FW_SUFFIX="som"
+        ;;
+        smarc_mx8mp) :
+            CM_FW_SUFFIX="smarc"
         ;;
         *) :
             CM_FW_SUFFIX=""
