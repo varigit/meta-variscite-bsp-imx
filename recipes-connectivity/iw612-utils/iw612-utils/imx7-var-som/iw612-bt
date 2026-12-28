@@ -14,7 +14,7 @@ BT_EN_GPIO="gpiochip0 14"
 BT_BUF_GPIO="gpiochip0 6"
 
 # btnxpuart fdt device compatible file
-BT_FDT="/sys/firmware/devicetree/base/soc/bus@30800000/spba-bus@30800000/serial@30880000/bluetooth_iw61x"
+BT_FDT="/sys/firmware/devicetree/base/soc/bus@30800000/spba-bus@30800000/serial@30880000/bluetooth"
 
 # Optional Bluetooth SCO sound card enabled by the device tree overlay
 BT_SCO_FDT="/sys/firmware/devicetree/base/sound-bt-sco"
@@ -28,16 +28,6 @@ fdt_has_btnxpuart() {
 
 	# Check if compatible with nxp,88w8987-bt
 	if ! grep -q "nxp,88w8987-bt" "$BT_FDT/compatible"; then
-		return 1
-	fi
-
-	# Check if status file exists
-	if [ ! -e "$BT_FDT/status" ]; then
-		return 1
-	fi
-
-	# Check if status is okay
-	if ! grep -q "okay" "$BT_FDT/status"; then
 		return 1
 	fi
 
