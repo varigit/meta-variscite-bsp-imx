@@ -87,10 +87,10 @@ CM_DEMOS:mx95-nxp-bsp = " \
 
 # These demos should never be packaged in U-Boot because their functionality
 # is only relevent to Linux systems and even pre-loading could cause issues.
+CM_DEMOS_EXCLUDE_UBOOT = ""
 CM_DEMOS_EXCLUDE_UBOOT:mx93-nxp-bsp = "\
     demo_apps/ethosu_apps_rpmsg \
 "
-CM_DEMOS_EXCLUDE[bin] = "${CM_DEMOS_EXCLUDE_UBOOT}"
 
 # If remoteproc is used to reload ddr firmware, special disable_cache firmware
 # must be reloaded between stop and start comments
@@ -240,10 +240,9 @@ do_install() {
             FILE_CM_FW="${FW_BASENAME}.elf"
             install -m 644 ${DIR_GCC}/${CM_BUILD_TARGET}/${FILE_CM_FW} ${D}${nonarch_base_libdir}/firmware/cm_${FILE_CM_FW}.${CM_BUILD_TARGET}
 
-            # Check for bin files excluded via CM_DEMOS_EXCLUDE[bin] flag
-            BINS_EXCLUDED="${@d.getVarFlag('CM_DEMOS_EXCLUDE', 'bin')}"
+            # Skip U-Boot binaries for Linux-only demos.
             INSTALL_BIN="True"
-            for BIN in ${BINS_EXCLUDED}; do
+            for BIN in ${CM_DEMOS_EXCLUDE_UBOOT}; do
                 BIN=$(echo $BIN | sed 's#/*$##')
                 if [ "${BIN}" = "${CM_DEMO}" ]; then
                     INSTALL_BIN="False"
