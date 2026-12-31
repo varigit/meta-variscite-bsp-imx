@@ -12,7 +12,7 @@ HOMEPAGE = "https://github.com/varigit/linux-imx"
 require recipes-kernel/linux/linux-variscite.inc
 
 SRCBRANCH = "6.6-2.2.x-imx_var01"
-SRCREV = "384d610a301d19393bab956cbc5eeb5c1bb06250"
+SRCREV = "5f6b866121a9be46038fd304a16eedcd27188a13"
 
 LINUX_VERSION = "6.6.167"
 LINUX_VERSION_EXTENSION = "-var-lts-next"
