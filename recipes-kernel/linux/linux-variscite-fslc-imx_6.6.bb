@@ -14,7 +14,7 @@ require recipes-kernel/linux/linux-variscite.inc
 SRCBRANCH = "6.6-2.2.x-imx_var01"
 SRCREV = "f67a7f6161801506ec213786ea1ba00bec90eca6"
 
-LINUX_VERSION = "6.6.157"
+LINUX_VERSION = "6.6.166"
 LINUX_VERSION_EXTENSION = "-var-lts-next"
 
 COMPATIBLE_MACHINE = "(mx6-nxp-bsp|mx7-nxp-bsp|mx8-nxp-bsp|mx9-nxp-bsp)"
