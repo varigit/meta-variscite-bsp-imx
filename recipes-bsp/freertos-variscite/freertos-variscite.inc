@@ -20,8 +20,6 @@ SRC_URI:append:imx8qm-var-som = " file://${DISABLE_CACHE_PATCH};apply=no"
 
 S = "${WORKDIR}/git"
 
-RDEPENDS:${PN} += "bc"
-
 inherit deploy
 
 PACKAGECONFIG ??= "rproc-scripts"
@@ -369,6 +367,8 @@ FILES:${PN}-nxp-ethos += "\
     ${nonarch_base_libdir}/firmware/ethosu_firmware \
     ${nonarch_base_libdir}/firmware/cm_ethosu_apps_rpmsg.elf.release \
 "
+
+RDEPENDS:${PN} += "bc"
 
 RPROVIDES:${PN}-nxp-ethos = "ethos-u-firmware"
 
